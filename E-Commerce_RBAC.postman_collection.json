@@ -1,0 +1,86 @@
+{
+	"info": {
+		"_postman_id": "b1b5e3f1-4cbb-46e3-ae9e-1d5f1e8e2d4d",
+		"name": "E-Commerce Multi-Level RBAC API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"New User\",\n    \"email\": \"new@example.com\",\n    \"password\": \"password123\",\n    \"role\": \"user\"\n}"
+						},
+						"url": { "raw": "http://localhost:5000/api/auth/register", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "auth", "register" ] }
+					}
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [ { "key": "Content-Type", "value": "application/json" } ],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "auth", "login" ] }
+					}
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Get Dashboard Analytics",
+					"request": {
+						"method": "GET",
+						"header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+						"url": { "raw": "http://localhost:5000/api/admin/analytics", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "admin", "analytics" ] }
+					}
+				},
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+						"url": { "raw": "http://localhost:5000/api/admin/users", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "admin", "users" ] }
+					}
+				}
+			]
+		},
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Get Products (Public)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": { "raw": "http://localhost:5000/api/user/products", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "user", "products" ] }
+					}
+				},
+                {
+					"name": "Get Cart",
+					"request": {
+						"method": "GET",
+						"header": [ { "key": "Authorization", "value": "Bearer {{token}}" } ],
+						"url": { "raw": "http://localhost:5000/api/user/cart", "protocol": "http", "host": [ "localhost" ], "port": "5000", "path": [ "api", "user", "cart" ] }
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": "your_jwt_here"
+		}
+	]
+}
